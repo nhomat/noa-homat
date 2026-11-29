@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noa Homat — Parcours, Projets & Bureau d'Études</title>
+  <meta name="description" content="Biographie et portfolio de Noa Homat : Terminale générale Maths & Physique-Chimie, animateur BAFA, lauréat Lanterne Drone (MEDEF Lyon), projet SaaS legal-tech, présentations scientifiques et intérêt pour le BTS CPRP." />
+  <meta property="og:title" content="Noa Homat — Parcours, Projets & Bureau d'Études" />
+  <meta property="og:description" content="Entre sciences, projets d'équipe et création : découvrez le parcours, les projets et les passions de Noa Homat." />
+  <meta property="og:type" content="website" />
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            blueprint: {
+              bg: '#090D16',
+              card: '#111827',
+              cardHover: '#162033',
+              border: '#1E293B',
+              cyan: '#38BDF8',
+              amber: '#F59E0B',
+              emerald: '#10B981',
+            },
+            paper: {
+              bg: '#F8FAFC',
+              card: '#FFFFFF',
+              border: '#E2E8F0',
+              ink: '#0F172A',
+              muted: '#475569',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .blueprint-grid {
+      background-size: 32px 32px;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+    }
+
+    html:not(.dark) .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .filter-btn.active {
+      background-color: #38BDF8;
+      color: #090D16;
+      border-color: #38BDF8;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-paper-bg text-paper-ink dark:bg-blueprint-bg dark:text-slate-100 blueprint-grid antialiased selection:bg-sky-400/30 selection:text-sky-200">
+
+  <!-- Barre de progression de lecture -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-sky-400 via-cyan-300 to-amber-400 transition-all duration-75"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-blueprint-bg/80 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-400/30 text-sky-500 dark:text-sky-400 font-mono text-sm font-semibold group-hover:border-sky-400 transition">
+          NH
+        </span>
+        <div>
+          <span class="font-display font-bold tracking-tight text-base block leading-none">Noa Homat</span>
+          <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">REF // BIO-2026</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#parcours" class="hover:text-sky-500 dark:hover:text-sky-400 transition">Parcours</a>
+        <a href="#projets" class="hover:text-sky-500 dark:hover:text-sky-400 transition">Projets</a>
+        <a href="#et-apres" class="hover:text-sky-500 dark:hover:text-sky-400 transition">Et après ?</a>
+        <a href="#passions" class="hover:text-sky-500 dark:hover:text-sky-400 transition">Passions</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="share-btn"
+          type="button"
+          title="Copier le lien de la page"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-slate-800 bg-white dark:bg-blueprint-card hover:border-sky-400/60 text-slate-700 dark:text-slate-200 transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-sky-500 dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span id="share-label">Partager</span>
+        </button>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Changer de thème"
+          class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-blueprint-card hover:border-sky-400/60 text-slate-700 dark:text-amber-300 transition cursor-pointer"
+        >
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- HERO SECTION -->
+    <section class="pt-12 pb-16 md:pt-20 md:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-600 dark:text-sky-300 font-mono text-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            BIOGRAPHIE • TERMINALE GÉNÉRALE • BAFA
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08]">
+            Noa Homat
+          </h1>
+
+          <p class="text-lg sm:text-xl leading-relaxed text-slate-600 dark:text-slate-300 max-w-2xl">
+            Lycéen en terminale générale, animateur diplômé du BAFA et esprit curieux : entre sciences, projets d’équipe et création, Noa avance avec une idée en tête, <span class="text-slate-900 dark:text-white font-semibold underline decoration-sky-400/70 decoration-2 underline-offset-4">faire des choses concrètes qui lui ressemblent</span>.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#projets" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-sm transition shadow-lg shadow-sky-500/20">
+              Découvrir ses projets
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#et-apres" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-blueprint-card hover:border-sky-400/60 text-slate-800 dark:text-slate-100 font-medium text-sm transition">
+              Cap vers le BTS CPRP
+            </a>
+          </div>
+        </div>
+
+        <!-- Fiche Technique / Carte Identité -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-6 shadow-xl shadow-slate-950/5 dark:shadow-black/30 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-sky-400/10 blur-2xl rounded-full pointer-events-none"></div>
+
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4 mb-5">
+              <span class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Fiche Synthèse</span>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-400/30">
+                Bilingue FR / EN
+              </span>
+            </div>
+
+            <dl class="space-y-4 text-sm">
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-slate-500 dark:text-slate-400 font-mono text-xs uppercase pt-0.5">Spécialités</dt>
+                <dd class="text-right font-semibold text-slate-900 dark:text-white">Maths & Physique-Chimie</dd>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-slate-500 dark:text-slate-400 font-mono text-xs uppercase pt-0.5">Terrain</dt>
+                <dd class="text-right font-semibold text-slate-900 dark:text-white">Animateur BAFA (2+ ans)</dd>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-slate-500 dark:text-slate-400 font-mono text-xs uppercase pt-0.5">Distinction</dt>
+                <dd class="text-right font-semibold text-sky-600 dark:text-sky-400">Lauréat MEDEF Lyon</dd>
+              </div>
+              <div class="flex items-start justify-between gap-4">
+                <dt class="text-slate-500 dark:text-slate-400 font-mono text-xs uppercase pt-0.5">Objectif</dt>
+                <dd class="text-right font-semibold text-amber-600 dark:text-amber-300">BTS CPRP • Bureau d'études</dd>
+              </div>
+            </dl>
+
+            <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span>ESPRIT CURIEUX & CONCRET</span>
+              <span class="text-emerald-500 dark:text-emerald-400">● ACTIF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-slate-200 dark:border-slate-800/80" />
+
+    <!-- PARCOURS -->
+    <section id="parcours" class="py-16 md:py-24 reveal">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-500 dark:text-sky-400">01 // Parcours</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Un parcours entre rigueur scientifique et terrain</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Carte 1 -->
+        <article class="rounded-2xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-6 flex flex-col justify-between hover:border-sky-400/50 transition">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-400/30 flex items-center justify-center text-sky-500 dark:text-sky-400 mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <span class="font-mono text-xs text-sky-600 dark:text-sky-400 uppercase">Terminale générale</span>
+            <h3 class="font-display text-xl font-bold mt-1 mb-3">Mathématiques & Physique-Chimie</h3>
+            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Un goût marqué pour les sciences, du <strong class="text-slate-900 dark:text-white">Grand Oral sur la vitesse et le temps</strong> (relativité, paradoxes) à un <strong class="text-slate-900 dark:text-white">oral de maths sur le casino</strong> : chance ou mathématiques ?
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-2">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Relativité</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Probabilités</span>
+          </div>
+        </article>
+
+        <!-- Carte 2 -->
+        <article class="rounded-2xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-6 flex flex-col justify-between hover:border-amber-400/50 transition">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-center text-amber-500 dark:text-amber-400 mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <span class="font-mono text-xs text-amber-600 dark:text-amber-400 uppercase">Encadrement & collectif</span>
+            <h3 class="font-display text-xl font-bold mt-1 mb-3">Animateur BAFA</h3>
+            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Depuis deux ans, il encadre des enfants pendant les vacances et travaille aujourd’hui dans le secteur de l’animation.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-2">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">2 ans d'expérience</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Animation</span>
+          </div>
+        </article>
+
+        <!-- Carte 3 -->
+        <article class="rounded-2xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-6 flex flex-col justify-between hover:border-emerald-400/50 transition">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-400/30 flex items-center justify-center text-emerald-500 dark:text-emerald-400 mb-5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+              </svg>
+            </div>
+            <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400 uppercase">Communication</span>
+            <h3 class="font-display text-xl font-bold mt-1 mb-3">Bilingue de travail</h3>
+            <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              À l’aise en français comme en anglais pour échanger, lire de la documentation technique et présenter ses idées.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-2">
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Français</span>
+            <span class="font-mono text-[11px] px-2.5 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">English</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <hr class="border-slate-200 dark:border-slate-800/80" />
+
+    <!-- PROJETS -->
+    <section id="projets" class="py-16 md:py-24 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-500 dark:text-sky-400">02 // Projets</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Réalisations, prototypes & créations</h2>
+        </div>
+
+        <!-- Filtres -->
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrer les projets">
+          <button type="button" data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700 transition cursor-pointer">
+            Tous (4)
+          </button>
+          <button type="button" data-filter="tech" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700 bg-white dark:bg-blueprint-card text-slate-700 dark:text-slate-300 hover:border-sky-400 transition cursor-pointer">
+            Tech & Projet
+          </button>
+          <button type="button" data-filter="sciences" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700 bg-white dark:bg-blueprint-card text-slate-700 dark:text-slate-300 hover:border-sky-400 transition cursor-pointer">
+            Sciences
+          </button>
+          <button type="button" data-filter="design" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700 bg-white dark:bg-blueprint-card text-slate-700 dark:text-slate-300 hover:border-sky-400 transition cursor-pointer">
+            Création visuelle
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+        <!-- Projet 1 : Lanterne Drone -->
+        <article data-category="tech" class="project-card rounded-2xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-6 sm:p-7 hover:border-sky-400/60">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-400/30">
+              ★ Lauréat — MEDEF Lyon
+            </span>
+            <span class="font-mono text-xs text-slate-400">PROJET D'ÉQUIPE</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-2">Lanterne Drone</h3>
+          <p class="text-sm font-medium text-sky-600 dark:text-sky-400 mb-3">
+            Concours « Créateur d’idée » (MEDEF Lyon)
+          </p>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Responsable de la partie technique, en équipe avec des camarades, sous la direction de son ancienne professeure.
+          </p>
+        </article>
+
+        <!-- Projet 2 : SaaS Legal-Tech -->
+        <article data-category="tech" class="project-card rounded-2xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-6 sm:p-7 hover:border-sky-400/60">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-300 border border-sky-400/30">
+              En cours • Réforme 2027
+            </span>
+            <span class="font-mono text-xs text-slate-400">SAAS LEGAL-TECH</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-2">Gestion de baux commerciaux</h3>
+          <p class="text-sm font-medium text-sky-600 dark:text-sky-400 mb-3">
+            SaaS legal-tech en préparation
+          </p>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Un outil de gestion de baux commerciaux appuyé sur une réforme de 2027, avec identité visuelle, prototype et landing page déjà conçus. Le projet est en cours.
+          </p>
+        </article>
+
+        <!-- Projet 3 : Présentations scientifiques -->
+        <article data-category="sciences" class="project-card rounded-2xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-6 sm:p-7 hover:border-sky-400/60">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-400/30">
+              Mise en scène originale
+            </span>
+            <span class="font-mono text-xs text-slate-400">SCIENCES & ÉNERGIE</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-2">Présentations scientifiques</h3>
+          <p class="text-sm font-medium text-sky-600 dark:text-sky-400 mb-3">
+            Hydrogène & Énergies du futur
+          </p>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            L’hydrogène et ses modes de production, ou les énergies du futur, de l’Arc Reactor à la fusion type Tokamak, toujours avec une mise en scène originale.
+          </p>
+        </article>
+
+        <!-- Projet 4 : Création visuelle -->
+        <article data-category="design" class="project-card rounded-2xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-6 sm:p-7 hover:border-sky-400/60">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-400/30">
+              Style tableau noir & cire
+            </span>
+            <span class="font-mono text-xs text-slate-400">DESIGN VISUEL</span>
+          </div>
+          <h3 class="font-display text-2xl font-bold mb-2">Cartes Apple Wallet</h3>
+          <p class="text-sm font-medium text-sky-600 dark:text-sky-400 mb-3">
+            Création visuelle sur mesure
+          </p>
+          <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Des cartes Apple Wallet redessinées façon tableau noir et crayons de cire.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="border-slate-200 dark:border-slate-800/80" />
+
+    <!-- ET APRÈS ? -->
+    <section id="et-apres" class="py-16 md:py-24 reveal">
+      <div class="rounded-3xl border border-sky-400/30 bg-gradient-to-br from-sky-500/10 via-white to-amber-500/5 dark:from-sky-500/10 dark:via-blueprint-card dark:to-amber-500/10 p-8 sm:p-10 lg:p-12">
+        <div class="max-w-3xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-sky-600 dark:text-sky-400">03 // Et après ?</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2 mb-4">
+            Cap sur le BTS CPRP et le bureau d’études
+          </h2>
+          <p class="text-base sm:text-lg leading-relaxed text-slate-700 dark:text-slate-200">
+            Noa s’intéresse au <strong class="text-slate-900 dark:text-white">BTS Conception des Processus de Réalisation de Produits (CPRP)</strong>, avec en ligne de mire les métiers du <strong class="text-sky-600 dark:text-sky-400">bureau d’études</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-slate-200 dark:border-slate-800/80" />
+
+    <!-- PASSIONS -->
+    <section id="passions" class="py-16 md:py-24 reveal">
+      <div class="mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-sky-500 dark:text-sky-400">04 // Passions</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-1">Ce qui fait vibrer Noa</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-4 flex items-center gap-3.5">
+          <span class="font-mono text-xs px-2 py-1 rounded bg-sky-500/10 text-sky-500 dark:text-sky-400">01</span>
+          <span class="font-medium text-sm">Physique & relativité</span>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-4 flex items-center gap-3.5">
+          <span class="font-mono text-xs px-2 py-1 rounded bg-sky-500/10 text-sky-500 dark:text-sky-400">02</span>
+          <span class="font-medium text-sm">Mathématiques</span>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-4 flex items-center gap-3.5">
+          <span class="font-mono text-xs px-2 py-1 rounded bg-sky-500/10 text-sky-500 dark:text-sky-400">03</span>
+          <span class="font-medium text-sm">Énergies du futur</span>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-4 flex items-center gap-3.5">
+          <span class="font-mono text-xs px-2 py-1 rounded bg-sky-500/10 text-sky-500 dark:text-sky-400">04</span>
+          <span class="font-medium text-sm">Entrepreneuriat</span>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-4 flex items-center gap-3.5">
+          <span class="font-mono text-xs px-2 py-1 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400">05</span>
+          <span class="font-medium text-sm">Rallye amateur (Groupe N)</span>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-4 flex items-center gap-3.5">
+          <span class="font-mono text-xs px-2 py-1 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400">06</span>
+          <span class="font-medium text-sm">Mécanique — Renault Clio 2</span>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-blueprint-border bg-white dark:bg-blueprint-card p-4 flex items-center gap-3.5 sm:col-span-2">
+          <span class="font-mono text-xs px-2 py-1 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">07</span>
+          <span class="font-medium text-sm">Dessin & design</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 dark:border-slate-800/80 py-8 mt-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
+      <span>© <span id="year">2026</span> Noa Homat — Biographie & Portfolio</span>
+      <span>Sciences • Projets • Création • Bureau d'études</span>
+    </div>
+  </footer>
+
+  <script>
+    // Année dynamique
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Thème sombre / clair
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlEl = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+    });
+
+    // Barre de progression au défilement
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${progress}%`;
+    });
+
+    // Apparition douce des sections
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+
+    // Filtrage des projets
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        projectCards.forEach((card) => {
+          const category = card.dataset.category;
+          if (filter === 'all' || category === filter) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Copier le lien de la page
+    const shareBtn = document.getElementById('share-btn');
+    const shareLabel = document.getElementById('share-label');
+    shareBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        shareLabel.textContent = 'Copié !';
+        setTimeout(() => {
+          shareLabel.textContent = 'Partager';
+        }, 2000);
+      } catch (err) {
+        shareLabel.textContent = 'Lien prêt';
+        setTimeout(() => {
+          shareLabel.textContent = 'Partager';
+        }, 2000);
+      }
+    });
+  </script>
+</body>
+</html>
